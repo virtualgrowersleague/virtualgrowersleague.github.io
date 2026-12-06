@@ -233,6 +233,7 @@ section.s{padding:92px 0}
 .tin{display:block;width:100%;box-sizing:border-box;height:54px;margin:18px 0 12px;padding:0 16px;border-radius:16px;border:1px solid var(--ln2);background:#0e0e12;color:#fff;font:500 17px/1 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
 .tin:focus{border-color:#7f6cff;box-shadow:0 0 0 4px rgba(106,63,216,.25)}.tin.tcode{text-align:center;font:400 32px/1 var(--serif);letter-spacing:.3em;height:64px;margin-top:4px}
 .lnkb{display:block;margin:12px auto 0;background:none;border:0;color:#c9c9cf;font:500 13px/1.2 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gbox{margin-top:18px;min-height:44px;display:flex;justify-content:center;transition:opacity .2s}.gbox.busy{opacity:.45;pointer-events:none}.gbox .gbtn{margin-top:0}
 .gbtn{width:100%;margin-top:18px;background:#fff;color:#1f1f1f;border-color:#fff;gap:10px;font-weight:700}.gbtn:hover{background:#f1f1f3}.gbtn .gg{width:20px;height:20px;flex:none}
 .oerr{margin:16px 0 0;padding:12px 14px;border-radius:14px;background:rgba(224,36,44,.1);border:1px solid rgba(224,36,44,.35);color:#ffd0d2;font-size:13.5px;text-align:left}
 .code.acode b{width:54px;height:66px;border-radius:16px;display:grid;place-items:center;font:400 36px/1 var(--serif);background:#0e0e12;border:1px solid var(--ln2)}
@@ -334,7 +335,8 @@ footer a{display:block;padding:4px 0;color:#a9a9b0}footer a:hover{color:#fff}
 /* ===== Virtual Growers League — website companion =====
    Reads the same League server as the app. No growing here: the Lab, workbench and grows live in the app. */
 const CFG={api:'https://klewpogvfhyjpbcqmjlt.supabase.co/functions/v1',apk:'download/VirtualGrowersLeague.apk?v=2.9.13',apkVer:'2.9.13',minAndroid:'Android 10 or newer',
- prices:{monthly:['$0.99','month'],yearly:['$7.99','year']},email:'virtualgrowersleague@gmail.com'};
+ prices:{monthly:['$0.99','month'],yearly:['$7.99','year']},email:'virtualgrowersleague@gmail.com',
+ gid:'1022674309248-dpcbg7dv03v3o3qj5b7vb2dr50cjda06.apps.googleusercontent.com'};
 const RPTS=[10,25,60,150,400,1000,2500,5000];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -452,9 +454,8 @@ PAGES.g=async(el,q,arg)=>{el.innerHTML=`<section class="s"><div class="wrap"><di
  try{const p=await api('web','profile?handle='+encodeURIComponent(arg||''));document.title=p.name+' · Virtual Growers League';el.innerHTML=`<section class="s"><div class="wrap">${profileHTML(p,false)}</div></section>`;bindBadges(el)}
  catch(e){el.innerHTML=`<section class="s"><div class="wrap"><div class="card empty"><b>Grower not found</b>This profile is private or doesn’t exist.</div></div></section>`}};
 
-function signInHTML(next){const oe=OAUTHERR;OAUTHERR='';return `<div class="card signin fade"><span class="kick">My grower</span><h2>Sign in</h2><p class="mut">Use the Google account or email your grower is secured with. No password needed.</p>
- ${oe?`<div class="oerr">${oe==='nogrower'?'No grower uses that Google account yet. In the app, open <b>Profile</b>, tap <b>Secure your account</b>, then <b>Continue with Google</b>.':esc(oe)}</div>`:''}
- <button class="btn gbtn" type="button" id="gGo">${G_IC}Continue with Google</button><div class="ordiv" style="margin:20px 0 0"><span>or use your email</span></div>
+function signInHTML(next){return `<div class="card signin fade"><span class="kick">My grower</span><h2>Sign in</h2><p class="mut">Use the Google account or email your grower is secured with. No password needed.</p>
+ ${gBoxHTML('gGo')}<div class="ordiv" style="margin:20px 0 0"><span>or use your email</span></div>
  <form id="ef" autocomplete="on"><div id="efA"><input class="tin" id="efE" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-label="Email">
   <button class="btn pri" style="width:100%" id="efGo">Email me a code</button></div>
   <div id="efB" hidden><p class="mut" id="efSent" style="margin:0 0 10px"></p><input class="tin tcode" id="efC" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••" aria-label="Code from your email">
@@ -471,26 +472,37 @@ const SB_URL='https://klewpogvfhyjpbcqmjlt.supabase.co',SB_KEY='sb_publishable_G
 async function sbAuth(path,body){let r;try{r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB_KEY,'content-type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error('Couldn’t reach the League. Check your connection.')}
  const j=await r.json().catch(()=>({}));if(r.ok)return j;const c=String(j.error_code||j.code||''),m=String(j.msg||j.message||'');
  throw new Error(c==='over_email_send_rate_limit'||r.status===429?'Too many codes asked for. Wait a minute, then try again.':c==='email_address_not_authorized'?'Email sign-in isn’t open to every address yet. Use a code from the app for now.':c==='otp_expired'||/expired|invalid|token/i.test(m)?'That code didn’t work. Check it, or ask for a new one.':'Check your email address.')}
-/* Google: Supabase sends the player to Google and back here with a sign-in in the address; 'app' means the app asked for a code */
+/* Google: Google's own button signs the player in on this page. Its ID token goes straight to Supabase Auth,
+   so players never pass through the Supabase address and every domain on the Google project is ours. */
 const G_IC='<svg class="gg" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-let OAUTHERR='',APPGC=null;
-function googleStart(intent){try{localStorage.setItem('vgl.after',intent)}catch(e){}location.href=`${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(location.origin+location.pathname)}`}
-async function oauthReturn(){const p=new URLSearchParams(location.hash.slice(1));let intent='me';try{intent=localStorage.getItem('vgl.after')||'me';localStorage.removeItem('vgl.after')}catch(e){}
- try{history.replaceState(null,'',location.pathname+location.search+(intent==='app'?'#/app':'#/me'))}catch(e){}
- if(p.get('error')){const m=p.get('error_description')||'';if(intent==='app')APPGC={err:'Google sign-in didn’t finish. Try again.'};else OAUTHERR=/cancel|denied/i.test(m)?'Google sign-in was cancelled.':'Google sign-in didn’t finish. Try again.';return}
- const at=p.get('access_token');if(!at)return;
- const call=async path=>{const r=await fetch(`${CFG.api}/web/${path}`,{method:'POST',headers:{authorization:'Bearer '+at}});const j=await r.json().catch(()=>({}));if(!r.ok){const e=new Error(j.error||'That didn’t work. Try again.');e.code=j.code;throw e}return j};
- if(intent==='app'){try{const j=await call('gcode');APPGC={code:j.code,email:j.email}}catch(e){APPGC={err:e.message}}return}
- try{const j=await call('email');setTok(j.token);ME=j.me;headerMe();toast('Signed in as '+ME.name)}catch(e){OAUTHERR=e.code==='nogrower'?'nogrower':e.message}}
+const NOGROWER='No grower uses that Google account yet. In the app, open <b>Profile</b>, tap <b>Secure your account</b>, then <b>Continue with Google</b>.';
+let APPGC=null,GIS=null;
+function gBoxHTML(id){return `<div class="gbox" id="${id}"><button class="btn gbtn" type="button" disabled>${G_IC}Continue with Google</button></div><div class="oerr" id="${id}Err" hidden></div>`}
+function gisLoad(){return GIS||(GIS=new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://accounts.google.com/gsi/client';t.async=true;
+ t.onload=()=>window.google&&google.accounts?ok(google):no(new Error('x'));t.onerror=()=>no(new Error('x'));document.head.appendChild(t)}).catch(e=>{GIS=null;throw new Error('Google sign-in couldn’t load. Check your connection, then reload this page.')}))}
+async function gNonce(){const raw=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32))));
+ const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)));return{raw,hashed:[...h].map(b=>b.toString(16).padStart(2,'0')).join('')}}
+async function gToken(credential,nonce){let r;try{r=await fetch(SB_URL+'/auth/v1/token?grant_type=id_token',{method:'POST',headers:{apikey:SB_KEY,'content-type':'application/json'},body:JSON.stringify({provider:'google',id_token:credential,nonce})})}
+ catch(e){throw new Error('Couldn’t reach the League. Check your connection.')}const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token)throw new Error('Google sign-in didn’t finish. Try again.');return j.access_token}
+async function webCall(path,at){const r=await fetch(`${CFG.api}/web/${path}`,{method:'POST',headers:{authorization:'Bearer '+at}});const j=await r.json().catch(()=>({}));
+ if(!r.ok){const e=new Error(j.error||'That didn’t work. Try again.');e.code=j.code;throw e}return j}
+/* puts Google's button in #id; done(accessToken) runs once Supabase accepts the Google sign-in. Each button gets a fresh one-time nonce. */
+async function gButton(root,id,done){const box=root.querySelector('#'+id),er=root.querySelector('#'+id+'Err');if(!box)return;
+ const fail=m=>{er.innerHTML=m;er.hidden=false};
+ try{const g=await gisLoad(),n=await gNonce();if(!box.isConnected)return;
+  g.accounts.id.initialize({client_id:CFG.gid,nonce:n.hashed,auto_select:false,callback:async r=>{er.hidden=true;box.classList.add('busy');
+   try{await done(await gToken(r.credential,n.raw))}catch(e){fail(e.code==='nogrower'?NOGROWER:esc(e.message))}
+   finally{box.classList.remove('busy');if(box.isConnected)gButton(root,id,done)}}});
+  box.innerHTML='';g.accounts.id.renderButton(box,{type:'standard',theme:'outline',size:'large',shape:'pill',text:'continue_with',logo_alignment:'center',width:Math.max(220,Math.min(400,box.clientWidth||320))})}
+ catch(e){fail(esc(e.message))}}
 PAGES.app=async el=>{const c=APPGC;
  el.innerHTML=`<section class="s"><div class="wrap"><div class="card signin fade"><span class="kick">VGL app</span>${c&&c.code?`<h2>Your app code</h2><p class="mut">Type this in the app, where it asks for the code from the website. It works once, for 10 minutes.</p>
    <div class="code acode">${c.code.split('').map(x=>`<b>${esc(x)}</b>`).join('')}</div><p class="mut" style="font-size:13px">Signed in with Google as <b style="color:#fff">${esc(c.email||'')}</b>. You can close this page after.</p>`
   :`<h2>Use Google in the app</h2><p class="mut">Sign in with Google here and we’ll show a 6-letter code to type in the app. Only do this if you just tapped <b>Continue with Google</b> in the VGL app.</p>
-   ${c&&c.err?`<div class="oerr">${esc(c.err)}</div>`:''}<button class="btn gbtn" type="button" id="gApp">${G_IC}Continue with Google</button>`}</div></div></section>`;
- const b=el.querySelector('#gApp');if(b)b.onclick=()=>googleStart('app')};
+   ${gBoxHTML('gApp')}`}</div></div></section>`;
+ gButton(el,'gApp',async at=>{const j=await webCall('gcode',at);APPGC={code:j.code,email:j.email};PAGES.app(el)})};
 async function emailSignIn(email,code){const a=await sbAuth('verify',{type:'email',email,token:code});
- const r=await fetch(`${CFG.api}/web/email`,{method:'POST',headers:{authorization:'Bearer '+a.access_token}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'That didn’t work. Try again.');
- setTok(j.token);ME=j.me;headerMe();return ME}
+ const j=await webCall('email',a.access_token);setTok(j.token);ME=j.me;headerMe();return ME}
 function bindEmail(el,after){const q=s=>el.querySelector(s),er=q('#efErr');if(!q('#ef'))return;let email='';
  const send=async()=>{const v=q('#efE').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent='Check your email address';return}
   const b=q('#efGo');b.disabled=true;b.textContent='Sending…';er.textContent='';
@@ -502,7 +514,7 @@ function bindEmail(el,after){const q=s=>el.querySelector(s),er=q('#efErr');if(!q
  q('#ef').onsubmit=e=>{e.preventDefault();q('#efB').hidden?send():ok()};
  q('#efC').oninput=()=>{const i=q('#efC');i.value=i.value.replace(/\D/g,'').slice(0,10);if(i.value.length<6)delete i.dataset.auto;else if(i.value.length===6&&!i.dataset.auto){i.dataset.auto=1;ok()}};
  q('#efBk').onclick=()=>{q('#efA').hidden=false;q('#efB').hidden=true;er.textContent='';q('#efC').value='';delete q('#efC').dataset.auto;q('#efE').focus()}}
-function bindSignIn(el,after){bindEmail(el,after);{const g=el.querySelector('#gGo');if(g)g.onclick=()=>googleStart('me')}const ins=[...el.querySelectorAll('.code input')];
+function bindSignIn(el,after){bindEmail(el,after);gButton(el,'gGo',async at=>{const j=await webCall('email',at);setTok(j.token);ME=j.me;headerMe();toast('Signed in as '+ME.name);after()});const ins=[...el.querySelectorAll('.code input')];
  ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(inp.value&&ins[i+1])ins[i+1].focus()};
   inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()};
   inp.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(t){e.preventDefault();t.split('').forEach((c,j)=>{if(ins[j])ins[j].value=c});(ins[t.length]||ins[5]).focus()}}});
@@ -582,7 +594,7 @@ async function route(){const r=parse(),f=PAGES[r.name]||PAGES.home,el=$('#app');
  window.scrollTo(0,0);el.innerHTML='';await f(el,r.q,r.arg)}
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('hashchange',route);
-(async()=>{if(/(^#|&)(access_token|error)=/.test(location.hash)){await oauthReturn();if(!ME&&TOK)await loadMe();else headerMe()}else loadMe();route()})();
+loadMe();route();
 </script>
 </body>
 </html>
