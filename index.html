@@ -324,7 +324,7 @@ footer a{display:block;padding:4px 0;color:#a9a9b0}footer a:hover{color:#fff}
   <div><a class="brand" href="#/"><img src="assets/logo.webp" alt="" style="height:34px"><span><b>VIRTUAL GROWERS</b><small>LEAGUE</small></span></a>
    <p style="margin-top:14px;max-width:380px">Made by Virtual Growers League. Every strain, ingredient and grow in the game is fictional. This app is a visual model and contains no cultivation instructions.</p></div>
   <div><h5>Play</h5><a href="#/download">Download for Android</a><a href="#/league">Leaderboards</a><a href="#/badges">All badges</a><a href="#/pass">League Pass</a></div>
-  <div><h5>Info</h5><a href="#/me">My grower</a><a href="#/terms">Terms &amp; refunds</a><a href="#/privacy">Privacy</a><a href="mailto:virtualgrowersleague@gmail.com">Contact</a></div>
+  <div><h5>Info</h5><a href="#/me">My grower</a><a href="terms/">Terms &amp; refunds</a><a href="privacy/">Privacy</a><a href="mailto:virtualgrowersleague@gmail.com">Contact</a></div>
  </div>
 </footer>
 <div id="dlg" role="dialog" aria-modal="true"><div class="box"></div></div>
@@ -547,7 +547,7 @@ PAGES.pass=async(el,q)=>{let plan=q.plan==='yearly'?'yearly':'monthly';
   <div class="sec" style="max-width:720px;margin-left:auto;margin-right:auto">Free vs League Pass</div>
   <div class="cmp">${[['','Free','Pass'],['Grow, reveal and collect','<span class="ok">✓</span>','<span class="ok">✓</span>'],['Leaderboards, gallery and public profile','<span class="ok">✓</span>','<span class="ok">✓</span>'],['League submissions','1 a season','Unlimited'],['Monthly Grow entries','—','<span class="ok">✓</span>'],['League Pass badge','—','<span class="ok">✓</span>'],['Pin 3 grows to your profile','—','<span class="ok">✓</span>']]
    .map(r=>`<div><span>${r[0]}</span><em>${r[1]}</em><em class="p">${r[2]}</em></div>`).join('')}</div>
-  <p class="mut center" style="max-width:640px;margin:26px auto 0;font-size:13px">Billed securely by Stripe in US dollars. Renews automatically until you cancel. To cancel, sign in on this website and tap Manage billing; access continues to the end of the paid period. No points, ranks, odds or rarity are ever for sale. <a href="#/terms" style="text-decoration:underline">Terms &amp; refunds</a></p>
+  <p class="mut center" style="max-width:640px;margin:26px auto 0;font-size:13px">Billed securely by Stripe in US dollars. Renews automatically until you cancel. To cancel, sign in on this website and tap Manage billing; access continues to the end of the paid period. No points, ranks, odds or rarity are ever for sale. <a href="terms/" style="text-decoration:underline">Terms &amp; refunds</a></p>
  </div></section>`;
   el.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{plan=b.dataset.plan;draw()});
   const sb=$('#sinB');if(sb)sb.onclick=()=>{dlg(signInHTML());bindSignIn($('#dlg'),()=>{dlgClose();draw()})};
@@ -569,21 +569,9 @@ PAGES.download=async el=>{el.innerHTML=`<section class="s"><div class="wrap"><di
   <div class="phone"><img src="assets/shot_bench.jpg" alt="A grow on the workbench in Virtual Growers League"></div></div></div></section>`;
  appVer().then(v=>{const e=$('#apkV');if(e)e.textContent=v})};
 
-const DOC={terms:`<span class="kick">Terms</span><h2 style="margin-top:12px">Terms &amp; refunds</h2><p class="mut">Last updated ${new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'})}</p>
- <h4>The game</h4><p>Virtual Growers League (“VGL”) is a game made by Virtual Growers League. Every strain, ingredient, additive, medium, effect and grow in the game is fictional. The app is a visual model and contains no cultivation instructions.</p>
- <h4>Your grower</h4><p>Your grower profile is created in the app. You can sign in on this website with a one-time code from the app. Keep your phone and codes to yourself; anyone with a valid code can sign in as you until it expires.</p>
- <h4>League Pass</h4><ul><li>League Pass is an optional subscription: ${CFG.prices.monthly[0]} a month or ${CFG.prices.yearly[0]} a year (US dollars, plus any tax shown at checkout).</li><li>Payments are processed by Stripe. We never see or store your card number.</li><li>It renews automatically until you cancel. To cancel, sign in on this website and tap Manage billing; access continues to the end of the period you paid for.</li><li>League Pass unlocks unlimited League submissions, Monthly Grow entries, the League Pass badge and 3 pinned grows. No points, ranks, odds or rarity are ever for sale.</li></ul>
- <h4>Refunds</h4><p>If you were charged by mistake or something isn’t working, email <a href="mailto:${CFG.email}" style="text-decoration:underline">${CFG.email}</a> within 14 days of the charge and we’ll make it right, including a refund where appropriate. Cancelling stops future renewals; partial periods aren’t refunded otherwise.</p>
- <h4>Fair play</h4><p>Submissions are verified by the League server. Cheating, exploiting bugs or impersonating other growers can lead to removed results or a closed account.</p>
- <h4>Contact</h4><p><a href="mailto:${CFG.email}" style="text-decoration:underline">${CFG.email}</a></p>`,
- privacy:`<span class="kick">Privacy</span><h2 style="margin-top:12px">Privacy</h2><p class="mut">Last updated ${new Date().toLocaleDateString(undefined,{month:'long',year:'numeric'})}</p>
- <h4>What we keep</h4><ul><li>Your grower name, handle, optional photo and bio, which you choose in the app.</li><li>Your League activity: registered grows, submissions, scores, shared grows, likes and badges.</li><li>If you buy League Pass: your subscription status and a Stripe customer reference. Card details stay with Stripe.</li><li>A sign-in token in this browser when you sign in on the website.</li></ul>
- <h4>What’s public</h4><p>Your name, handle, photo, bio, rank, points, badges and shared grows appear on leaderboards, in the gallery and on your public profile. You can make your profile private in the app.</p>
- <h4>What we don’t do</h4><p>We don’t sell your data, and the website has no ad trackers.</p>
- <h4>Services we use</h4><p>Supabase hosts the League server and database. Stripe processes League Pass payments.</p>
- <h4>Your choices</h4><p>To delete your grower and League data, email <a href="mailto:${CFG.email}" style="text-decoration:underline">${CFG.email}</a> from the app’s Profile with your handle.</p>`};
-PAGES.terms=el=>{el.innerHTML=`<section class="s"><div class="wrap doc">${DOC.terms}</div></section>`};
-PAGES.privacy=el=>{el.innerHTML=`<section class="s"><div class="wrap doc">${DOC.privacy}</div></section>`};
+/* Terms and privacy are plain pages at terms/ and privacy/ so anyone (and Google) can read them without JavaScript; old #/ links forward there */
+PAGES.terms=()=>location.replace('terms/');
+PAGES.privacy=()=>location.replace('privacy/');
 
 /* ---------- router ---------- */
 function go(h){if(location.hash===h)route();else location.hash=h}
