@@ -1,6 +1,6 @@
 # Virtual Growers League — website companion
 
-Static site served by GitHub Pages at https://virtualgrowersleague.github.io/: game info, leaderboards, gallery, grower profiles, badges,
+Static site served by GitHub Pages at https://virtualgrowersleague.com/ (custom domain; the github.io address forwards there): game info, leaderboards, gallery, grower profiles, badges,
 League Pass (Stripe checkout) and the Android APK download.
 
 - `index.html` — the whole site (hash routes: `#/league`, `#/badges`, `#/g/<handle>`, `#/me`, `#/pass`, `#/download`, `#/terms`, `#/privacy`)
