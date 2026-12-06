@@ -229,6 +229,10 @@ section.s{padding:92px 0}
 .steps div{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:16px;background:#101014;border:1px solid var(--ln);font-size:14px;color:#d6d6dc}
 .steps i{flex:none;width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font:400 15px/1 var(--serif);font-style:normal;background:var(--grad)}
 .err{margin-top:12px;color:#ff8a8f;font-size:13.5px;min-height:20px}
+.tin{display:block;width:100%;box-sizing:border-box;height:54px;margin:18px 0 12px;padding:0 16px;border-radius:16px;border:1px solid var(--ln2);background:#0e0e12;color:#fff;font:500 17px/1 var(--sans);outline:none;transition:border-color .2s,box-shadow .2s}
+.tin:focus{border-color:#7f6cff;box-shadow:0 0 0 4px rgba(106,63,216,.25)}.tin.tcode{text-align:center;font:400 32px/1 var(--serif);letter-spacing:.3em;height:64px;margin-top:4px}
+.lnkb{display:block;margin:12px auto 0;background:none;border:0;color:#c9c9cf;font:500 13px/1.2 var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ordiv{display:flex;align-items:center;gap:12px;margin:26px 0 4px;color:#8d8d93;font-size:12.5px}.ordiv::before,.ordiv::after{content:'';flex:1;height:1px;background:var(--ln)}
 /* pass */
 .passhero{padding:40px;text-align:center}
 .passhero::before{content:'';position:absolute;inset:0;background:radial-gradient(600px 300px at 50% -20%,rgba(106,63,216,.35),transparent 70%)}
@@ -444,19 +448,45 @@ PAGES.g=async(el,q,arg)=>{el.innerHTML=`<section class="s"><div class="wrap"><di
  try{const p=await api('web','profile?handle='+encodeURIComponent(arg||''));document.title=p.name+' · Virtual Growers League';el.innerHTML=`<section class="s"><div class="wrap">${profileHTML(p,false)}</div></section>`;bindBadges(el)}
  catch(e){el.innerHTML=`<section class="s"><div class="wrap"><div class="card empty"><b>Grower not found</b>This profile is private or doesn’t exist.</div></div></section>`}};
 
-function signInHTML(next){return `<div class="card signin fade"><span class="kick">My grower</span><h2>Sign in with your app</h2><p class="mut">Your grower lives in the VGL app. Get a one-time code there and enter it here.</p>
+function signInHTML(next){return `<div class="card signin fade"><span class="kick">My grower</span><h2>Sign in</h2><p class="mut">Use the email your grower is secured with. We’ll send you a 6-digit code, no password.</p>
+ <form id="ef" autocomplete="on"><div id="efA"><input class="tin" id="efE" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="you@example.com" aria-label="Email">
+  <button class="btn pri" style="width:100%" id="efGo">Email me a code</button></div>
+  <div id="efB" hidden><p class="mut" id="efSent" style="margin:0 0 10px"></p><input class="tin tcode" id="efC" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="••••••" aria-label="Code from your email">
+  <button class="btn pri" style="width:100%" id="efOk">Sign in</button><button class="lnkb" type="button" id="efBk">Use a different email</button></div>
+  <div class="err" id="efErr"></div></form>
+ <div class="ordiv"><span>or use a code from the app</span></div>
  <form id="cf" autocomplete="off"><div class="code">${[0,1,2,3,4,5].map(i=>`<input inputmode="text" maxlength="1" aria-label="Code letter ${i+1}" data-i="${i}">`).join('')}</div>
- <button class="btn pri" style="width:100%" id="cfGo">Sign in</button><div class="err" id="cfErr"></div></form>
+ <button class="btn" style="width:100%" id="cfGo">Sign in with app code</button><div class="err" id="cfErr"></div></form>
  <div class="steps"><div><i>1</i><span>Open <b>Virtual Growers League</b> on your phone</span></div><div><i>2</i><span>Go to <b>Profile</b> and tap <b>Website sign-in</b></span></div><div><i>3</i><span>Type the 6-letter code above. It works for 15 minutes.</span></div></div>
+ <p class="mut" style="margin-top:14px;font-size:13px">No email on your grower yet? In the app, open <b>Profile</b> and tap <b>Secure your account</b>.</p>
  <p class="mut" style="margin-top:18px;font-size:13px">Don’t have the app yet? <a href="#/download" style="color:#fff;text-decoration:underline">Download it here</a>.</p></div>`}
-function bindSignIn(el,after){const ins=[...el.querySelectorAll('.code input')];
+/* email sign-in: Supabase sends a 6-digit code, the League turns it into a website session for the grower secured with that email */
+const SB_URL='https://klewpogvfhyjpbcqmjlt.supabase.co',SB_KEY='sb_publishable_GbemZGG8RzrkPSMw86uXDQ_t-61u3Zm';
+async function sbAuth(path,body){let r;try{r=await fetch(SB_URL+'/auth/v1/'+path,{method:'POST',headers:{apikey:SB_KEY,'content-type':'application/json'},body:JSON.stringify(body)})}catch(e){throw new Error('Couldn’t reach the League. Check your connection.')}
+ const j=await r.json().catch(()=>({}));if(r.ok)return j;const c=String(j.error_code||j.code||''),m=String(j.msg||j.message||'');
+ throw new Error(c==='over_email_send_rate_limit'||r.status===429?'Too many codes asked for. Wait a minute, then try again.':c==='email_address_not_authorized'?'Email sign-in isn’t open to every address yet. Use a code from the app for now.':c==='otp_expired'||/expired|invalid|token/i.test(m)?'That code didn’t work. Check it, or ask for a new one.':'Check your email address.')}
+async function emailSignIn(email,code){const a=await sbAuth('verify',{type:'email',email,token:code});
+ const r=await fetch(`${CFG.api}/web/email`,{method:'POST',headers:{authorization:'Bearer '+a.access_token}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'That didn’t work. Try again.');
+ setTok(j.token);ME=j.me;headerMe();return ME}
+function bindEmail(el,after){const q=s=>el.querySelector(s),er=q('#efErr');if(!q('#ef'))return;let email='';
+ const send=async()=>{const v=q('#efE').value.trim().toLowerCase();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){er.textContent='Check your email address';return}
+  const b=q('#efGo');b.disabled=true;b.textContent='Sending…';er.textContent='';
+  try{await sbAuth('otp',{email:v,create_user:false});email=v;q('#efA').hidden=true;q('#efB').hidden=false;q('#efSent').innerHTML='We sent a code to <b>'+esc(v)+'</b>.';q('#efC').focus()}
+  catch(x){er.textContent=/Check your email/.test(x.message)?'No grower uses this email yet. In the app, open Profile and tap Secure your account.':x.message}finally{b.disabled=false;b.textContent='Email me a code'}};
+ const ok=async()=>{const c=q('#efC').value.replace(/\D/g,'');if(c.length<6){er.textContent='Enter the 6-digit code from your email';return}
+  const b=q('#efOk');b.disabled=true;b.textContent='Signing in…';er.textContent='';
+  try{await emailSignIn(email,c);toast('Signed in as '+ME.name);after()}catch(x){er.textContent=x.message;b.disabled=false;b.textContent='Sign in'}};
+ q('#ef').onsubmit=e=>{e.preventDefault();q('#efB').hidden?send():ok()};
+ q('#efC').oninput=()=>{const i=q('#efC');i.value=i.value.replace(/\D/g,'').slice(0,10);if(i.value.length<6)delete i.dataset.auto;else if(i.value.length===6&&!i.dataset.auto){i.dataset.auto=1;ok()}};
+ q('#efBk').onclick=()=>{q('#efA').hidden=false;q('#efB').hidden=true;er.textContent='';q('#efC').value='';delete q('#efC').dataset.auto;q('#efE').focus()}}
+function bindSignIn(el,after){bindEmail(el,after);const ins=[...el.querySelectorAll('.code input')];
  ins.forEach((inp,i)=>{inp.oninput=()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(inp.value&&ins[i+1])ins[i+1].focus()};
   inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&ins[i-1])ins[i-1].focus()};
   inp.onpaste=e=>{const t=(e.clipboardData.getData('text')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);if(t){e.preventDefault();t.split('').forEach((c,j)=>{if(ins[j])ins[j].value=c});(ins[t.length]||ins[5]).focus()}}});
  el.querySelector('#cf').onsubmit=async e=>{e.preventDefault();const code=ins.map(x=>x.value).join('');const er=el.querySelector('#cfErr');if(code.length<6){er.textContent='Enter all 6 letters of your code';return}
   const b=el.querySelector('#cfGo');b.disabled=true;b.textContent='Signing in…';er.textContent='';
-  try{await claim(code);toast('Signed in as '+ME.name);after()}catch(x){er.textContent=x.message||'That didn’t work';b.disabled=false;b.textContent='Sign in'}};
- setTimeout(()=>ins[0]&&ins[0].focus(),200)}
+  try{await claim(code);toast('Signed in as '+ME.name);after()}catch(x){er.textContent=x.message||'That didn’t work';b.disabled=false;b.textContent='Sign in with app code'}};
+ setTimeout(()=>{const e=el.querySelector('#efE');(e||ins[0])&&(e||ins[0]).focus()},200)}
 
 function passCard(p){const P=p.passInfo||{};
  return P.active?`<div class="card" style="padding:24px"><div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between"><div><span class="status"><i></i>League Pass active · ${P.plan==='yearly'?'Yearly':'Monthly'}</span>
@@ -474,6 +504,7 @@ PAGES.me=async(el,q)=>{
  const p=ME;
  el.innerHTML=`<section class="s"><div class="wrap">${profileHTML(p,true)}
   <div class="sec">League Pass</div>${passCard(p)}
+  <p class="mut" style="font-size:13px;margin-top:12px">${p.email?`Your grower is secured with <b style="color:#fff">${esc(p.email)}</b>. Sign in with it on any device.`:`Your grower isn’t secured with an email yet. In the app, open <b>Profile</b> and tap <b>Secure your account</b> so you can always get it back.`}</p>
   <div class="sec">Recent submissions</div>${(p.subs||[]).length?`<div class="subs">${p.subs.map(s=>{const R=rar(s.rarity);return `<div class="subr"><div><b>${esc(s.name)}</b><small><span style="color:${R.c}">${R.name}</span> · ${dstr(s.created)}${s.first?' · First find':''}${s.mg?' · Monthly Grow':''}${s.reason?' · '+esc(s.reason):''}</small></div><span class="st ${esc(s.status)}">${s.status==='waiting'?'On the clock':esc(s.status)}</span><b class="sc">${s.status==='verified'?fmt(s.score):'—'}</b></div>`}).join('')}</div>`:'<div class="card empty"><b>No submissions yet</b>Submit a finished grow from the app to get on the board.</div>'}
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:34px">${p.pub!==false?`<a class="btn" href="#/g/${esc(p.handle)}">View public profile</a>`:''}<button class="btn" id="soB">${IC.out}Sign out</button></div></div></section>`;
  bindBadges(el);const mg=$('#mgB');if(mg)mg.onclick=()=>openPortal(mg);
@@ -487,8 +518,8 @@ PAGES.pass=async(el,q)=>{let plan=q.plan==='yearly'?'yearly':'monthly';
    <p class="mut" style="max-width:540px;margin:0 auto">Submit as many grows as you like, enter every Monthly Grow and climb the leaderboards. The whole game stays free to play.</p>
    ${act?`<div style="margin-top:26px"><span class="status"><i></i>Your League Pass is active</span></div><div style="margin-top:18px">${ME.passInfo.manage?'<button class="btn" id="mgB">Manage billing</button>':''}</div>`
    :`<div class="plans">${['monthly','yearly'].map(k=>`<button class="plan ${k===plan?'on':''}" data-plan="${k}">${k==='yearly'?'<em>Save 33%</em>':''}<small>${k==='monthly'?'Monthly':'Yearly'}</small><b>${CFG.prices[k][0]}</b><span>per ${CFG.prices[k][1]}</span></button>`).join('')}</div>
-    <div style="max-width:560px;margin:20px auto 0">${ME?`<button class="btn pri" style="width:100%" id="buyB">Continue to secure checkout</button><p class="mut" style="font-size:12.5px;margin-top:10px">Signed in as <b style="color:#fff">${esc(ME.name)}</b> · @${esc(ME.handle)}</p>`
-     :`<button class="btn pri" style="width:100%" id="sinB">Sign in to get League Pass</button><p class="mut" style="font-size:12.5px;margin-top:10px">League Pass is tied to your grower, so sign in with a code from the app first.</p>`}</div>`}
+    <div style="max-width:560px;margin:20px auto 0">${ME&&!ME.email?`<div class="card" style="padding:20px;text-align:left"><b>One quick step first</b><p class="mut" style="margin-top:8px">League Pass stays with your email, so it comes back with you on a new phone. In the app, open <b>Profile</b> and tap <b>Secure your account</b>, then come back here.</p><button class="btn" style="margin-top:12px" id="reB">I’ve secured it</button></div>`:ME?`<button class="btn pri" style="width:100%" id="buyB">Continue to secure checkout</button><p class="mut" style="font-size:12.5px;margin-top:10px">Signed in as <b style="color:#fff">${esc(ME.name)}</b> · @${esc(ME.handle)}</p>`
+     :`<button class="btn pri" style="width:100%" id="sinB">Sign in to get League Pass</button><p class="mut" style="font-size:12.5px;margin-top:10px">League Pass is tied to your grower, so sign in first.</p>`}</div>`}
   </div>
   <div class="sec" style="max-width:720px;margin-left:auto;margin-right:auto">Free vs League Pass</div>
   <div class="cmp">${[['','Free','Pass'],['Grow, reveal and collect','<span class="ok">✓</span>','<span class="ok">✓</span>'],['Leaderboards, gallery and public profile','<span class="ok">✓</span>','<span class="ok">✓</span>'],['League submissions','1 a season','Unlimited'],['Monthly Grow entries','—','<span class="ok">✓</span>'],['League Pass badge','—','<span class="ok">✓</span>'],['Pin 3 grows to your profile','—','<span class="ok">✓</span>']]
@@ -497,6 +528,7 @@ PAGES.pass=async(el,q)=>{let plan=q.plan==='yearly'?'yearly':'monthly';
  </div></section>`;
   el.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{plan=b.dataset.plan;draw()});
   const sb=$('#sinB');if(sb)sb.onclick=()=>{dlg(signInHTML());bindSignIn($('#dlg'),()=>{dlgClose();draw()})};
+  const rb=$('#reB');if(rb)rb.onclick=async()=>{rb.disabled=true;rb.textContent='Checking…';await loadMe();if(ME&&ME.email)toast('Account secured');else toast('Not secured yet. Finish it in the app first.',3200);draw()};
   const mg=$('#mgB');if(mg)mg.onclick=()=>openPortal(mg);
   const bb=$('#buyB');if(bb)bb.onclick=async()=>{bb.disabled=true;bb.textContent='Opening checkout…';try{const r=await api('web','checkout',{body:{plan},auth:1});location.href=r.url}catch(e){toast(e.message,3200);bb.disabled=false;bb.textContent='Continue to secure checkout'}}};
  draw()};
