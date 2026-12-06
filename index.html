@@ -6,9 +6,9 @@
 <meta name="google-site-verification" content="YvUuxMBUdwjnWS39WOV8BM5Q0vZqzqcqN3aNTqM8c0g" />
 <meta name="theme-color" content="#0b0b0b">
 <title>Virtual Growers League</title>
-<meta name="description" content="Create fantasy mushroom strains, run real-time grows and compete in a monthly League. The companion site for the Virtual Growers League app.">
+<meta name="description" content="Virtual Growers League is a mushroom-growing game for Android: breed fantasy strains, grow them in real time and compete in a monthly League. Join the waitlist to hear the day it launches.">
 <meta property="og:title" content="Virtual Growers League">
-<meta property="og:description" content="Grind · Grow · Glory. Create strains, run grows on the clock and climb the League.">
+<meta property="og:description" content="Grind · Grow · Glory. A mushroom-growing League launching soon on Android. Join the waitlist.">
 <meta property="og:image" content="assets/og.jpg">
 <link rel="icon" href="assets/logo.webp">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -305,6 +305,38 @@ footer a{display:block;padding:4px 0;color:#a9a9b0}footer a:hover{color:#fff}
 .fade{animation:fd .5s cubic-bezier(.2,.8,.2,1) both}
 @keyframes fd{from{opacity:0;transform:translateY(12px)}}
 .center{text-align:center}
+
+/* ---------- waitlist (pre-launch) ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wl{width:100%;max-width:520px;margin-top:30px;text-align:left}
+.hero .wl{margin-left:auto;margin-right:auto}
+.wlc{display:flex;gap:6px;padding:6px;border-radius:20px;background:rgba(14,14,18,.72);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:border-color .2s,box-shadow .25s}
+.wlc:focus-within{border-color:rgba(255,255,255,.34);box-shadow:0 0 0 4px rgba(42,99,240,.16),0 24px 60px -24px rgba(224,36,44,.55)}
+.wlc input{flex:1 1 0;width:0;min-width:0;background:transparent;border:0;outline:0;color:#fff;font:500 16px/1 var(--font);padding:0 10px 0 14px}
+.wlc input::placeholder{color:#76767f}
+.wlc .btn{min-height:48px;border-radius:15px;flex:none;padding:0 20px}
+.wl.big .wlc{padding:7px;border-radius:22px}.wl.big .wlc .btn{min-height:54px;border-radius:16px;padding:0 24px;font-size:16px}.wl.big .wlc input{font-size:17px}
+.wl .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.wln{font-size:12.5px;color:#9a9aa2;margin-top:12px;text-align:center}.join .wln{text-align:left}.join .in{min-width:0}
+.wln a{color:#c9c9cf;text-decoration:underline;text-underline-offset:2px}
+.wle{margin-top:10px;color:#ff7a7f;font-size:13.5px;font-weight:600;text-align:center}.wle:empty{display:none}.join .wle{text-align:left}
+.tkt{display:flex;border-radius:22px;background:linear-gradient(135deg,#18181e,#0e0e12);border:1px solid rgba(255,255,255,.14);box-shadow:0 34px 70px -34px #000,inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.tkt .tl{flex:1;min-width:0;padding:20px 20px 20px 24px;position:relative}
+.tkt .tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad)}
+.tkt .tl b{display:block;font:400 32px/.95 var(--serif);text-transform:uppercase;letter-spacing:.015em;margin-top:9px}
+.tkt .tl p{margin-top:9px;color:#c9c9cf;font-size:14.5px}.tkt .em{display:block;max-width:100%;margin-top:12px;padding:7px 11px;border-radius:11px;background:#0a0a0d;border:1px solid var(--ln2);font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:fit-content}
+.tkt .tb{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.tkt .tr{width:92px;flex:none;border-left:2px dashed rgba(255,255,255,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(90px 110px at 50% 42%,rgba(224,36,44,.2),transparent 70%),radial-gradient(90px 110px at 50% 70%,rgba(42,99,240,.18),transparent 70%),#101014}
+.tkt .tr img{width:44px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.tkt .tr small{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#b4b4bb;font-weight:600}
+.tkt::before,.tkt::after{content:'';position:absolute;right:83px;width:18px;height:18px;border-radius:50%;background:#0b0b0b;border:1px solid rgba(255,255,255,.14)}.tkt::before{top:-10px}.tkt::after{bottom:-10px}
+.wl .lnk{background:none;border:0;padding:0;color:#a9a9b0;font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.wl .lnk:hover{color:#fff}
+.wl .btn svg{width:18px;height:18px}
+.wlhero .bg{background-image:url(assets/bg_join.jpg);background-position:30% 50%}
+.wlhero h1{max-width:900px}
+.wlbtn.btn{min-height:40px;padding:0 16px;border-radius:13px;font-size:13.5px;flex:none}
+@media (max-width:560px){.wlc .btn{padding:0 15px}.wl.big .wlc .btn{padding:0 17px;font-size:15px}.tkt .tr{width:74px}.tkt::before,.tkt::after{right:65px}.tkt .tl b{font-size:27px}.wlbtn.btn{padding:0 12px;font-size:12.5px}}
 .mt{margin-top:22px}
 </style>
 </head>
@@ -336,7 +368,8 @@ footer a{display:block;padding:4px 0;color:#a9a9b0}footer a:hover{color:#fff}
    Reads the same League server as the app. No growing here: the Lab, workbench and grows live in the app. */
 const CFG={api:'https://klewpogvfhyjpbcqmjlt.supabase.co/functions/v1',apk:'download/VirtualGrowersLeague.apk?v=2.9.13',apkVer:'2.9.13',minAndroid:'Android 10 or newer',
  prices:{monthly:['$0.99','month'],yearly:['$7.99','year']},email:'virtualgrowersleague@gmail.com',
- gid:'1022674309248-dpcbg7dv03v3o3qj5b7vb2dr50cjda06.apps.googleusercontent.com'};
+ gid:'1022674309248-dpcbg7dv03v3o3qj5b7vb2dr50cjda06.apps.googleusercontent.com',
+ prelaunch:true};   // pre-launch: download, sign-in, League Pass and the League stay private; visitors join the waitlist. Set to false at launch.
 const RPTS=[10,25,60,150,400,1000,2500,5000];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -348,6 +381,7 @@ const daysLeft=k=>Math.max(0,Math.ceil((Date.UTC(Math.floor((k+1)/12),(k+1)%12,1
 const dstr=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'—';
 const IC={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>',
  arrow:'<svg viewBox="0 0 24 24"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>',star:'<svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>',
+ share:'<svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5L12 3l4.5 4.5M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>',
  mush:'<svg viewBox="0 0 24 24"><path d="M3 12a9 7 0 0 1 18 0z"/><path d="M10 12v6a2 2 0 0 0 4 0v-6"/></svg>',out:'<svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>'};
 function toast(m,ms=2400){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),ms)}
 function avHTML(p,cls){return p&&p.avatar?`<span class="av ${cls||''}" style="background-image:url('${esc(p.avatar)}')"></span>`:`<span class="av ${cls||''}">${esc(((p&&p.name)||'G').trim()[0]||'G').toUpperCase()}</span>`}
@@ -364,7 +398,7 @@ async function cached(key,f,ttl=45e3){const c=cache[key];if(c&&Date.now()-c.t<tt
 async function appVer(){try{const c=await cached('cfg',()=>api('web','config'),300e3),v=c&&c.app&&String(c.app.name||'');if(/^\d+(\.\d+){1,3}$/.test(v))CFG.apkVer=v}catch(e){}return CFG.apkVer}
 function setTok(t){TOK=t||'';try{t?localStorage.setItem('vgl.web.tok',t):localStorage.removeItem('vgl.web.tok')}catch(e){}}
 async function loadMe(){if(!TOK){ME=null;headerMe();return null}try{ME=(await api('web','me',{auth:1})).me}catch(e){if(e.status===401){setTok('');ME=null}}headerMe();return ME}
-function headerMe(){$('#meAv').outerHTML=ME?avHTML(ME,'').replace('class="av ','id="meAv" class="av '):'<span class="av" id="meAv">'+IC.mush.replace('<svg','<svg style="width:16px;height:16px;stroke:#c9c9cf;fill:none;stroke-width:1.8"')+'</span>';$('#meNm').textContent=ME?ME.name:'Sign in'}
+function headerMe(){if(!$('#meAv'))return;$('#meAv').outerHTML=ME?avHTML(ME,'').replace('class="av ','id="meAv" class="av '):'<span class="av" id="meAv">'+IC.mush.replace('<svg','<svg style="width:16px;height:16px;stroke:#c9c9cf;fill:none;stroke-width:1.8"')+'</span>';$('#meNm').textContent=ME?ME.name:'Sign in'}
 async function claim(code){const r=await api('web','claim',{body:{code}});setTok(r.token);ME=r.me;headerMe();return ME}
 
 /* ---------- badges ---------- */
@@ -384,37 +418,86 @@ function hdr(k,t,p,right){return `<div class="sh"><div><span class="kick">${k}</
 function galItem(x){const R=rar(x.rarity);return `<a class="gi fade" ${x.by&&x.by.handle?`href="#/g/${esc(x.by.handle)}"`:''} style="--rc:${R.c}"><div class="im" style="${x.thumb?`background-image:url('${esc(x.thumb)}')`:''}">${x.thumb?'':`<span class="ph">${IC.mush}</span>`}<span class="rt">${R.name}</span></div>
  <div class="tx"><b>${esc(x.name||'Grow')}</b>${x.by?`<div class="by">${avHTML(x.by)}<span class="nm">${esc(x.by.name)}</span>${x.pts!=null?`<em>${fmt(x.pts)} pts</em>`:''}</div>`:''}</div></a>`}
 
+
+/* ---------- pre-launch waitlist ---------- */
+const PRE_PRIVATE=['download','me','pass','league'],WL_KEY='vgl.waitlist';
+let WL='';try{WL=localStorage.getItem(WL_KEY)||''}catch(e){}
+function wlHTML(src,o={}){return `<div class="wl${o.big?' big':''}" data-src="${src}">${WL?wlDone():`<form class="wlf" novalidate>
+  <label class="sr" for="wl-${src}">Email address</label>
+  <div class="wlc"><input id="wl-${src}" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required maxlength="254"><button class="btn pri" type="submit">Notify me</button></div>
+  <input class="hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="wle" role="alert"></p><p class="wln">One email when the app launches, with the date season one starts. No spam. <a href="privacy/">Privacy</a></p></form>`}</div>`}
+function wlDone(){return `<div class="tkt fade" role="status"><div class="tl"><span class="kick">Early access</span><b>You’re on the list</b>
+  <p>We’ll email you the day Virtual Growers League launches.</p><span class="em" title="${esc(WL)}">${esc(WL)}</span>
+  <div class="tb"><button class="btn sm" type="button" data-share>${IC.share}Share VGL</button><button class="lnk" type="button" data-again>Use a different email</button></div></div>
+  <div class="tr" aria-hidden="true"><img src="assets/logo.webp" alt=""><small>Season one</small></div></div>`}
+function bindWl(root){root.querySelectorAll('.wl').forEach(w=>{const f=w.querySelector('form');if(!f){bindWlDone(w);return}
+ f.onsubmit=async e=>{e.preventDefault();const inp=f.elements.email,btn=f.querySelector('button'),er=f.querySelector('.wle'),email=inp.value.trim();er.textContent='';
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){er.textContent='Enter your full email address, like you@email.com.';inp.focus();return}
+  btn.disabled=true;btn.textContent='Joining…';
+  try{const r=await fetch(CFG.api+'/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email,source:w.dataset.src,hp:f.elements.company.value})});
+   const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'That didn’t go through. Try again in a moment.');
+   WL=email;try{localStorage.setItem(WL_KEY,email)}catch(e){}
+   $$('.wl').forEach(x=>{x.innerHTML=wlDone();bindWlDone(x)})}   // every form on the page turns into the ticket
+  catch(e){er.textContent=/fetch|network/i.test(e.message)?'Couldn’t reach us. Check your connection and try again.':e.message;btn.disabled=false;btn.textContent='Notify me'}}})}
+function bindWlDone(w){const s=w.querySelector('[data-share]'),a=w.querySelector('[data-again]');
+ if(s)s.onclick=async()=>{const d={title:'Virtual Growers League',text:'Grind. Grow. Glory. A mushroom-growing League launching soon on Android.',url:'https://virtualgrowersleague.com/'};
+  try{if(navigator.share){await navigator.share(d);return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(d.url);toast('Link copied')}catch(e){toast('virtualgrowersleague.com')}};
+ if(a)a.onclick=()=>{WL='';try{localStorage.removeItem(WL_KEY)}catch(e){};$$('.wl').forEach(x=>{const t=document.createElement('div');t.innerHTML=wlHTML(x.dataset.src,{big:x.classList.contains('big')});x.replaceWith(t.firstChild)});bindWl(document);const i=$('.wl input[type=email]');if(i)i.focus()}}
+/* header, menu and footer lose the private links and gain the waitlist */
+function prelaunchChrome(){if(!CFG.prelaunch)return;
+ $$('#nav a').forEach(a=>{if(PRE_PRIVATE.includes(a.dataset.r))a.remove()});$('#nav').insertAdjacentHTML('beforeend','<a href="#/waitlist" data-r="waitlist">Waitlist</a>');
+ $('#meBtn').outerHTML='<a class="btn pri wlbtn" id="meBtn" href="#/waitlist">Join the waitlist</a>';
+ $$('footer a').forEach(a=>{if(['#/download','#/league','#/pass','#/me'].includes(a.getAttribute('href')))a.remove()});
+ const play=$$('footer h5').find(h=>h.textContent==='Play');if(play)play.insertAdjacentHTML('afterend','<a href="#/waitlist">Join the waitlist</a>')}
+const PHONES=[['shot_lab.jpg','Create','Build a strain in the Lab','Mix species, additives and mediums into a strain of your own, then save it to your collection.'],
+ ['shot_presets.jpg','Grow','Pick a preset and plant','Grind, Grow or Glory: each preset trades speed for odds. Your grow runs in real time on the workbench.'],
+ ['shot_boards.jpg','Compete','Reveal, submit, climb','Reveal the rarity, submit your best finds and climb the monthly leaderboards for verified points and badges.']];
+const phonesHTML=()=>`<div class="phones">${PHONES.map((f,i)=>`<div class="ph3"><div class="pf"><img src="assets/${f[0]}" alt="${esc(f[2])} in the app" loading="lazy"></div><div><h3><span class="n">${i+1}</span>${f[2]}</h3><p class="mut">${f[3]}</p></div></div>`).join('')}</div>`;
+const RKEYS=['common','uncommon','rare','epic','legendary','mythic','anomaly','genesis'];
+const railHTML=()=>`<div class="rail" tabindex="0" aria-label="Rarities">${RAR.map((r,i)=>`<div class="rcard" style="--rc:${r[2]};background-image:url(assets/r_${RKEYS[i]}.jpg)"><div class="tx"><i></i><b>${r[1]}</b><small>${fmt(RPTS[i])} pts</small></div></div>`).join('')}</div>`;
+PAGES.waitlist=async el=>{
+ el.innerHTML=`<section class="hero wlhero"><div class="bg"></div><div class="wrap">
+  <span class="chip"><i></i>Coming soon to Android</span>
+  <h1>Get in before season one</h1>
+  <p class="lead">Virtual Growers League is almost ready. Join the list and we’ll email you the day it launches, with the date the first season starts.</p>
+  ${wlHTML('waitlist',{big:1})}</div></section>
+ <section class="s"><div class="wrap">${hdr('The game','Breed it. Grow it. Rank it.','A mushroom-growing game where every strain is yours and every grow runs on a real clock.')}${phonesHTML()}</div></section>
+ <section class="s" style="padding-top:20px"><div class="wrap">${hdr('Rarity','Eight rarities. One Genesis.','Every grow reveals its rarity at the end. The rarer the find, the more it scores in the League.')}${railHTML()}</div></section>
+ <section class="join"><div class="wrap"><div class="in"><h2>Be first in</h2><span class="uline"></span>
+  <p>Free to play on Android. One email when it’s live, and nothing else.</p>${wlHTML('waitlist-foot')}</div></div></section>`;
+ bindWl(el)};
+
 PAGES.home=async el=>{const k=seasonKey(),RK=['common','uncommon','rare','epic','legendary','mythic','anomaly','genesis'];
  el.innerHTML=`<section class="hero"><div class="bg"></div><div class="wrap">
-  <span class="chip"><i></i>The ${esc(seasonName(k))} season is live</span>
+  <span class="chip"><i></i>${CFG.prelaunch?'Coming soon to Android':'The '+esc(seasonName(k))+' season is live'}</span>
   <h1>Grind. Grow. Glory.</h1>
   <p class="lead">Breed fantasy mushroom strains, grow them in real time on your own workbench, and race other growers to the rarest finds in a monthly League.</p>
-  <div class="ctas"><a class="btn pri" href="#/download">${IC.dl}Download for Android</a><a class="btn glass" href="#/me">Sign in to your page</a></div>
-  <div class="meta"><span class="chip">${daysLeft(k)} days left this season</span><span class="chip">Free to play</span><span class="chip">${ACH.length} badges to earn</span></div></div></section>
+  ${CFG.prelaunch?wlHTML('home'):`<div class="ctas"><a class="btn pri" href="#/download">${IC.dl}Download for Android</a><a class="btn glass" href="#/me">Sign in to your page</a></div>`}
+  <div class="meta">${CFG.prelaunch?'':`<span class="chip">${daysLeft(k)} days left this season</span>`}<span class="chip">Free to play</span><span class="chip">${ACH.length} badges to earn</span></div></div></section>
  <section class="room"><div class="wrap"><div class="cap"><h2>Your grow room</h2><span class="uline"></span>
   <p>A clean room that’s all yours. Plant a strain in the tub, run the fan, humidifier and lights, and watch it fruit on the clock, even while the app is closed.</p></div></div></section>
  <section class="s"><div class="wrap">${hdr('How it works','From strain to scoreboard','Everything happens in the app. This website is where your grower page, badges and League standing live.')}
-  <div class="phones">${[['shot_lab.jpg','Create','Build a strain in the Lab','Mix species, additives and mediums into a strain of your own, then save it to your collection.'],
-     ['shot_presets.jpg','Grow','Pick a preset and plant','Grind, Grow or Glory: each preset trades speed for odds. Your grow runs in real time on the workbench.'],
-     ['shot_boards.jpg','Compete','Reveal, submit, climb','Reveal the rarity, submit your best finds and climb the monthly leaderboards for verified points and badges.']]
-    .map((f,i)=>`<div class="ph3"><div class="pf"><img src="assets/${f[0]}" alt="${esc(f[2])} in the app" loading="lazy"></div><div><h3><span class="n">${i+1}</span>${f[2]}</h3><p class="mut">${f[3]}</p></div></div>`).join('')}</div></div></section>
+  ${phonesHTML()}</div></section>
  <section class="s" style="padding-top:20px"><div class="wrap">${hdr('Rarity','Eight rarities. One Genesis.','Every grow reveals its rarity at the end. Rarer finds score more, and the first grower to verify a strain earns +50%.')}
-  <div class="rail" tabindex="0" aria-label="Rarities">${RAR.map((r,i)=>`<div class="rcard" style="--rc:${r[2]};background-image:url(assets/r_${RK[i]}.jpg)"><div class="tx"><i></i><b>${r[1]}</b><small>${fmt(RPTS[i])} pts</small></div></div>`).join('')}</div></div></section>
+  ${railHTML()}</div></section>
  <section class="s" style="padding-top:20px"><div class="wrap">${hdr('Presets','Grind · Grow · Glory','All three average the same League points per day. They trade speed for odds. Base odds shown; your strain and setup change them in the app.')}
   <div class="presets">${[['Grind','Steady hits · quick grows','#2a63f0',[34.5,41,19.3,4.2,.83,.15,.02]],['Grow','The League standard','#6a3fd8',[50,25,15,7,2.5,.45,.05]],['Glory','Swing for the jackpot','#e0242c',[61,17,10,6.4,4.2,1.1,.3]]]
    .map(p=>`<div class="pset"><span class="kick" style="color:${p[2]}">${p[1]}</span><b style="margin-top:10px">${p[0]}</b><div class="bar">${p[3].map((v,i)=>`<i style="width:${v}%;background:${RAR[i][2]}"></i>`).join('')}</div><small>Uncommon+ ${(100-p[3][0]).toFixed(1)}% · Legendary+ ${(p[3][4]+p[3][5]+p[3][6]).toFixed(1)}%</small></div>`).join('')}</div>
  </div></section>
- <section class="s"><div class="wrap show"><div>${hdr('Your page','Show off your grower page','Every grower gets a public page: rank, season points, pinned grows and every badge you’ve earned. Sign in with a code from the app, then share your link.')}
-   <div class="ctas"><a class="btn pri" href="#/me">Sign in to your page</a><a class="btn" href="#/league">Browse the leaderboard ${IC.arrow}</a></div></div>
+ <section class="s"><div class="wrap show"><div>${hdr('Your page','Show off your grower page','Every grower gets a public page: rank, season points, pinned grows and every badge you’ve earned. '+(CFG.prelaunch?'Claim yours when the League opens.':'Sign in with a code from the app, then share your link.'))}
+   <div class="ctas">${CFG.prelaunch?'<a class="btn pri" href="#/waitlist">Join the waitlist</a>':`<a class="btn pri" href="#/me">Sign in to your page</a><a class="btn" href="#/league">Browse the leaderboard ${IC.arrow}</a>`}</div></div>
   <div class="demo"><span class="tag">Example page</span>${demoPage()}</div></div></section>
  <section class="s" style="padding-top:20px"><div class="wrap">${hdr('Badges','Earn your stripes',ACH.length+' badges across discovery, collection, presets, the Lab, the League, dedication and the studio, in five tiers from Steel to Obsidian.','<a class="btn" href="#/badges">All badges '+IC.arrow+'</a>')}
   <div class="bshow">${['first','epic','mythic','genesis','gen5','mutsave','glorylg','grows100','daily7','lgsub','lg10k','cine10'].map(id=>ACHM[id]).filter(Boolean).map(a=>badgeCell(a,true)).join('')}</div></div></section>
  <section class="s" id="hGal" style="padding-top:20px;display:none"><div class="wrap">${hdr('Gallery','Fresh from the League','The latest grows players have shared.','<a class="btn" href="#/league">Open the League '+IC.arrow+'</a>')}<div class="gal" id="hGalG"></div></div></section>
- <section class="join"><div class="wrap"><div class="in"><h2>Join the League</h2><span class="uline"></span>
+ ${CFG.prelaunch?`<section class="join"><div class="wrap"><div class="in"><h2>Be first in</h2><span class="uline"></span>
+  <p>Free to play on Android. Join the waitlist and we’ll tell you the moment it’s live.</p>${wlHTML('home-join')}</div></div></section>`:`<section class="join"><div class="wrap"><div class="in"><h2>Join the League</h2><span class="uline"></span>
   <p>Free to play on Android. League Pass adds unlimited submissions, every Monthly Grow and three pinned grows on your page, from ${CFG.prices.monthly[0]} a month.</p>
-  <div class="ctas"><a class="btn pri" href="#/download">${IC.dl}Download for Android</a><a class="btn glass" href="#/pass">Get League Pass</a></div></div></div></section>`;
- bindBadges(el);
- try{const g=await cached('gal:all',()=>api('league','gallery'));const L=(g.items||[]).slice(0,8);if(L.length){$('#hGalG').innerHTML=L.map(galItem).join('');$('#hGal').style.display=''}}catch(e){}};
+  <div class="ctas"><a class="btn pri" href="#/download">${IC.dl}Download for Android</a><a class="btn glass" href="#/pass">Get League Pass</a></div></div></div></section>`}`;
+ bindBadges(el);bindWl(el);
+ if(!CFG.prelaunch)try{const g=await cached('gal:all',()=>api('league','gallery'));const L=(g.items||[]).slice(0,8);if(L.length){$('#hGalG').innerHTML=L.map(galItem).join('');$('#hGal').style.display=''}}catch(e){}};
 function demoPage(){const fb=['genesis','mythic','glorylg'].map(id=>ACHM[id]).filter(Boolean);
  const pins=[['Aether Crown','genesis'],['Violet Signal','epic'],['Rosewater','legendary']];
  return `<div class="card pcard pass"><span class="av">N</span><div><span class="kick">League Pass member · VGL·000128</span><h2 style="margin-top:10px">Nova Myco</h2><div class="hl">@novamyco</div><p class="bio">Glory preset only. Chasing Genesis every season.</p>
@@ -588,13 +671,14 @@ PAGES.privacy=()=>location.replace('privacy/');
 /* ---------- router ---------- */
 function go(h){if(location.hash===h)route();else location.hash=h}
 function parse(){const h=location.hash.replace(/^#\/?/,'');const [path,qs]=h.split('?');const parts=path.split('/').filter(Boolean);return{name:parts[0]||'home',arg:decodeURIComponent(parts[1]||''),q:Object.fromEntries(new URLSearchParams(qs||''))}}
-async function route(){const r=parse(),f=PAGES[r.name]||PAGES.home,el=$('#app');
+async function route(){let r=parse();if(CFG.prelaunch&&PRE_PRIVATE.includes(r.name)){history.replaceState(null,'','#/waitlist');r={name:'waitlist',arg:'',q:{}}}
+ const f=PAGES[r.name]||PAGES.home,el=$('#app');
  $$('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.r===r.name));$('#nav').classList.remove('open');
- document.title=({home:'Virtual Growers League',league:'League · VGL',badges:'Badges · VGL',pass:'League Pass · VGL',download:'Download · VGL',me:'My grower · VGL',app:'Use Google in the app · VGL',terms:'Terms · VGL',privacy:'Privacy · VGL'})[r.name]||'Virtual Growers League';
+ document.title=({home:'Virtual Growers League',league:'League · VGL',badges:'Badges · VGL',pass:'League Pass · VGL',download:'Download · VGL',me:'My grower · VGL',app:'Use Google in the app · VGL',waitlist:'Join the waitlist · VGL',terms:'Terms · VGL',privacy:'Privacy · VGL'})[r.name]||'Virtual Growers League';
  window.scrollTo(0,0);el.innerHTML='';await f(el,r.q,r.arg)}
 $('#menuBtn').onclick=()=>$('#nav').classList.toggle('open');
 addEventListener('hashchange',route);
-loadMe();route();
+prelaunchChrome();if(!CFG.prelaunch)loadMe();route();
 </script>
 </body>
 </html>
